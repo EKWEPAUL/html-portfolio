@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0e0f12;
+      overflow: hidden;
+      --accent: #e2463a;
+      --ink: #f4f1ec;
+      --dim: #9a9aa2;
+    }
+    #proof-kicker {
+      position: absolute;
+      left: 200px;
+      top: 240px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    #proof-stats {
+      position: absolute;
+      left: 200px;
+      top: 310px;
+      width: 1520px;
+      height: 360px;
+    }
+    .proof-stat {
+      position: absolute;
+      top: 0;
+    }
+    #proof-stat-a {
+      left: 0;
+    }
+    #proof-stat-b {
+      left: 680px;
+    }
+    .proof-num {
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 250px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .proof-label {
+      margin-top: 18px;
+      font-family: "Inter", sans-serif;
+      font-size: 50px;
+      color: var(--ink);
+    }
+    #proof-cert {
+      position: absolute;
+      left: 200px;
+      top: 760px;
+      padding: 22px 36px;
+      border: 2px solid rgba(244, 241, 236, 0.35);
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 38px;
+      color: var(--ink);
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #proof-cert-dim {
+      color: var(--dim);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="proof"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"workplace","type":"string","label":"Workplace","default":"CARITAS NIGERIA · IT ASSISTANT · SINCE 2022"},{"id":"cert","type":"string","label":"Certificate","default":"Google IT Support Certificate"}]'
+  >
+    <div id="proof-kicker" data-var-text="workplace">CARITAS NIGERIA · IT ASSISTANT · SINCE 2022</div>
+    <div id="proof-stats">
+      <div id="proof-stat-a" class="proof-stat">
+        <div id="proof-num-a" class="proof-num">150</div>
+        <div class="proof-label">staff supported</div>
+      </div>
+      <div id="proof-stat-b" class="proof-stat">
+        <div id="proof-num-b" class="proof-num">33</div>
+        <div class="proof-label">facilities kept running</div>
+      </div>
+    </div>
+    <div id="proof-cert">
+      ✓ <span data-var-text="cert">Google IT Support Certificate</span
+      ><span id="proof-cert-dim"> · Coursera</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Whip landing from the right
+    tl.fromTo(
+      "#proof-stats",
+      { x: 420, opacity: 0.35, filter: "blur(16px)" },
+      { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" },
+      0,
+    );
+    // Numbers count up, driven by the timeline so every frame is the same
+    const counters = [
+      { sel: "#proof-num-a", to: 150 },
+      { sel: "#proof-num-b", to: 33 },
+    ];
+    counters.forEach(function (c) {
+      const el = document.querySelector(c.sel);
+      const state = { v: 0 };
+      tl.fromTo(
+        state,
+        { v: 0 },
+        {
+          v: c.to,
+          duration: 1.0,
+          ease: "power2.out",
+          onUpdate: function () {
+            el.textContent = String(Math.round(state.v));
+          },
+        },
+        0.1,
+      );
+    });
+    tl.fromTo(
+      "#proof-kicker",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.35,
+    );
+    tl.fromTo(
+      "#proof-cert",
+      { opacity: 0, scale: 0.94, filter: "blur(6px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+      1.25,
+    );
+    // Blur swap out; the ground never cuts
+    tl.fromTo(
+      ["#proof-kicker", "#proof-stats", "#proof-cert"],
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in", immediateRender: false },
+      3.35,
+    );
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

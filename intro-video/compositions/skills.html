@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #c8322a;
+      overflow: hidden;
+      --ink: #ffffff;
+    }
+    #skills-col {
+      position: absolute;
+      left: 200px;
+      top: 0;
+      width: 1520px;
+      height: 1080px;
+    }
+    #skills-kicker {
+      position: absolute;
+      left: 0;
+      top: 220px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .skills-row {
+      position: absolute;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      opacity: 0;
+    }
+    #skills-row-0 {
+      top: 300px;
+    }
+    #skills-row-1 {
+      top: 430px;
+    }
+    #skills-row-2 {
+      top: 560px;
+    }
+    #skills-row-3 {
+      top: 690px;
+    }
+    .skills-check {
+      width: 64px;
+      height: 64px;
+      flex: none;
+    }
+    .skills-check circle {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.4);
+      stroke-width: 3;
+    }
+    .skills-check path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+    }
+    .skills-label {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 66px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="skills"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"skill1","type":"string","label":"Skill 1","default":"Hardware troubleshooting & repair"},{"id":"skill2","type":"string","label":"Skill 2","default":"System administration"},{"id":"skill3","type":"string","label":"Skill 3","default":"IT security management"},{"id":"skill4","type":"string","label":"Skill 4","default":"On-site & remote IT support"}]'
+  >
+    <div id="skills-col">
+      <div id="skills-kicker">WHAT I DO</div>
+      <div id="skills-row-0" class="skills-row">
+        <svg class="skills-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" /><path id="skills-tick-0" d="M19 33 L28 42 L46 23" /></svg>
+        <span class="skills-label" data-var-text="skill1">Hardware troubleshooting &amp; repair</span>
+      </div>
+      <div id="skills-row-1" class="skills-row">
+        <svg class="skills-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" /><path id="skills-tick-1" d="M19 33 L28 42 L46 23" /></svg>
+        <span class="skills-label" data-var-text="skill2">System administration</span>
+      </div>
+      <div id="skills-row-2" class="skills-row">
+        <svg class="skills-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" /><path id="skills-tick-2" d="M19 33 L28 42 L46 23" /></svg>
+        <span class="skills-label" data-var-text="skill3">IT security management</span>
+      </div>
+      <div id="skills-row-3" class="skills-row">
+        <svg class="skills-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" /><path id="skills-tick-3" d="M19 33 L28 42 L46 23" /></svg>
+        <span class="skills-label" data-var-text="skill4">On-site &amp; remote IT support</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#skills-kicker",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0,
+    );
+    for (let i = 0; i < 4; i++) {
+      const t0 = 0.08 + i * 0.3;
+      tl.fromTo(
+        "#skills-row-" + i,
+        { opacity: 0, x: -40, filter: "blur(8px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" },
+        t0,
+      );
+      tl.fromTo(
+        "#skills-tick-" + i,
+        { strokeDashoffset: 40 },
+        { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" },
+        t0 + 0.2,
+      );
+    }
+    // Whip out to the left; the next scene lands from the right
+    tl.fromTo(
+      "#skills-col",
+      { x: 0, opacity: 1, filter: "blur(0px)" },
+      { x: -520, opacity: 0, filter: "blur(18px)", duration: 0.3, ease: "power3.in" },
+      3.45,
+    );
+    window.__timelines["skills"] = tl;
+  </script>
+</template>

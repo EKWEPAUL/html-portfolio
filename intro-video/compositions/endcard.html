@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0e0f12;
+      overflow: hidden;
+      --accent: #c8322a;
+      --ink: #f4f1ec;
+      --dim: #9a9aa2;
+    }
+    #end-photo {
+      position: absolute;
+      left: 850px;
+      top: 220px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--accent);
+    }
+    #end-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+    }
+    #end-name {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 490px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 100px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .end-word {
+      display: inline-block;
+    }
+    #end-role {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 615px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 46px;
+      color: var(--dim);
+    }
+    #end-cta-wrap {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 730px;
+      display: flex;
+      justify-content: center;
+    }
+    #end-cta {
+      padding: 26px 52px;
+      border-radius: 999px;
+      background: var(--accent);
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: #ffffff;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="endcard"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"role","type":"string","label":"Role","default":"IT Support Specialist"},{"id":"cta","type":"string","label":"Call to action","default":"Explore my portfolio →"}]'
+  >
+    <div id="end-photo">
+      <img id="end-photo-img" src="assets/portrait.png" alt="Portrait of Ekwe Paul Chibueze" />
+    </div>
+    <div id="end-name">
+      <span id="end-w1" class="end-word">Ekwe</span>
+      <span id="end-w2" class="end-word">Paul</span>
+      <span id="end-w3" class="end-word">Chibueze</span>
+    </div>
+    <div id="end-role" data-var-text="role">IT Support Specialist</div>
+    <div id="end-cta-wrap">
+      <div id="end-cta" data-var-text="cta">Explore my portfolio →</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#end-photo",
+      { clipPath: "circle(0% at 50% 50%)" },
+      { clipPath: "circle(50% at 50% 50%)", duration: 0.6, ease: "expo.out" },
+      0.1,
+    );
+    // Name: each word from dim grey to ink, no movement
+    ["#end-w1", "#end-w2", "#end-w3"].forEach(function (sel, i) {
+      tl.fromTo(
+        sel,
+        { opacity: 0, color: "#3a3b40" },
+        { opacity: 1, color: "#f4f1ec", duration: 0.25, ease: "power2.out" },
+        0.35 + i * 0.09,
+      );
+    });
+    tl.fromTo(
+      "#end-role",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.75,
+    );
+    tl.fromTo(
+      "#end-cta",
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" },
+      1.0,
+    );
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

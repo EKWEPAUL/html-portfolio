@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0e0f12;
+      overflow: hidden;
+      --accent: #c8322a;
+      --ink: #f4f1ec;
+      --dim: #9a9aa2;
+    }
+    #hello-photo {
+      position: absolute;
+      left: 200px;
+      top: 190px;
+      width: 560px;
+      height: 700px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #1b1c20;
+    }
+    #hello-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+    #hello-kicker {
+      position: absolute;
+      left: 864px;
+      top: 300px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      letter-spacing: 0.18em;
+      color: var(--dim);
+    }
+    .hello-name {
+      position: absolute;
+      left: 858px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 140px;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #hello-first {
+      top: 352px;
+    }
+    #hello-last {
+      top: 492px;
+    }
+    #hello-bar {
+      position: absolute;
+      left: 864px;
+      top: 664px;
+      width: 240px;
+      height: 10px;
+      background: var(--accent);
+      transform-origin: left center;
+    }
+    #hello-role {
+      position: absolute;
+      left: 864px;
+      top: 710px;
+      font-family: "Inter", sans-serif;
+      font-size: 50px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    #hello-place {
+      color: var(--dim);
+    }
+    #hello-flood {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      clip-path: inset(664px 816px 406px 864px);
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="hello"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[{"id":"firstName","type":"string","label":"First names","default":"Ekwe Paul"},{"id":"lastName","type":"string","label":"Surname","default":"Chibueze"},{"id":"role","type":"string","label":"Role","default":"IT Support Specialist"},{"id":"place","type":"string","label":"Location","default":" · Abuja, Nigeria"}]'
+  >
+    <div id="hello-photo">
+      <img id="hello-photo-img" src="assets/portrait.png" alt="Portrait of Ekwe Paul Chibueze" />
+    </div>
+    <div id="hello-kicker">HELLO, I'M</div>
+    <div id="hello-first" class="hello-name" data-var-text="firstName">Ekwe Paul</div>
+    <div id="hello-last" class="hello-name" data-var-text="lastName">Chibueze</div>
+    <div id="hello-bar"></div>
+    <div id="hello-role">
+      <span id="hello-role-text" data-var-text="role">IT Support Specialist</span
+      ><span id="hello-place" data-var-text="place"> · Abuja, Nigeria</span>
+    </div>
+    <div id="hello-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Portrait: a wipe up from the bottom, the photo settling inside it
+    tl.fromTo(
+      "#hello-photo",
+      { clipPath: "inset(100% 0% 0% 0% round 28px)" },
+      { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.9, ease: "expo.out" },
+      0.15,
+    );
+    tl.fromTo(
+      "#hello-photo-img",
+      { scale: 1.18 },
+      { scale: 1, duration: 1.3, ease: "expo.out" },
+      0.15,
+    );
+    // Kicker, then the name word by word, blurring in without moving
+    tl.fromTo(
+      "#hello-kicker",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.5,
+    );
+    tl.fromTo(
+      "#hello-first",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.7,
+    );
+    tl.fromTo(
+      "#hello-last",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.85,
+    );
+    tl.fromTo("#hello-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.15);
+    tl.fromTo(
+      "#hello-role",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      1.35,
+    );
+    // The red bar floods the frame and becomes the next scene's ground
+    tl.set("#hello-flood", { opacity: 1 }, 2.95);
+    tl.fromTo(
+      "#hello-flood",
+      { clipPath: "inset(664px 816px 406px 864px)" },
+      { clipPath: "inset(0px 0px 0px 0px)", duration: 0.55, ease: "power2.inOut" },
+      2.95,
+    );
+    window.__timelines["hello"] = tl;
+  </script>
+</template>
