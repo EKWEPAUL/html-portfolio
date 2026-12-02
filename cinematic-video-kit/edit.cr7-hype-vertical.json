@@ -1,15 +1,15 @@
 {
   "style": "hype-montage",
-  "bpm": 154.04,
+  "bpm": 118,
   "beatOffset": 0,
-  "music": "assets/volatile-reaction.mp3",
-  "musicStart": 29.065,
-  "musicVolume": 0.95,
+  "music": "assets/one.mp3",
+  "musicStart": 144.885,
+  "musicVolume": 1,
   "brand": "Sweetpaulo341",
   "handle": "@sweetpaulo341",
   "watermarkText": "SWEETPAULO341",
   "outroText": "THANK YOU, CR7",
-  "musicCredit": "Music: \"Volatile Reaction\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "musicCredit": "Music: Lewis Capaldi, \"One\"",
   "monoOpen": true,
   "clips": [
     {
@@ -18,8 +18,8 @@
     },
     {
       "src": "assets/photos/young-dream.mp4",
-      "beats": 4,
-      "transition": "invert"
+      "beats": 2,
+      "transition": "zoom"
     },
     {
       "src": "assets/photos/four-clubs.mp4",
@@ -28,7 +28,7 @@
     },
     {
       "src": "assets/photos/lineup.mp4",
-      "beats": 2,
+      "beats": 1,
       "transition": "whip"
     },
     {
@@ -38,13 +38,13 @@
     },
     {
       "src": "assets/photos/cr-kick.mp4",
-      "beats": 2,
-      "transition": "whip"
+      "beats": 1,
+      "transition": "leak"
     },
     {
       "src": "assets/photos/orange-profile.mp4",
-      "beats": 2,
-      "transition": "invert"
+      "beats": 1,
+      "transition": "whip"
     },
     {
       "src": "assets/photos/looking-up.mp4",
@@ -58,18 +58,18 @@
     },
     {
       "src": "assets/photos/rams.mp4",
-      "beats": 2,
-      "transition": "whip"
+      "beats": 1,
+      "transition": "invert"
     },
     {
       "src": "assets/photos/career-stats.mp4",
-      "beats": 4,
+      "beats": 2,
       "transition": "zoom"
     },
     {
       "src": "assets/photos/bullet.mp4",
-      "beats": 2,
-      "transition": "invert"
+      "beats": 1,
+      "transition": "whip"
     },
     {
       "src": "assets/photos/cr7-sketch.mp4",
@@ -78,13 +78,13 @@
     },
     {
       "src": "assets/photos/tattoo-ideas.mp4",
-      "beats": 2,
-      "transition": "whip"
+      "beats": 1,
+      "transition": "leak"
     },
     {
       "src": "assets/photos/thank-you.mp4",
       "beats": 2,
-      "transition": "leak"
+      "transition": "zoom"
     },
     {
       "src": "assets/photos/goat-ride.mp4",

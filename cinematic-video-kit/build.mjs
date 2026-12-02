@@ -272,7 +272,7 @@ ${W < H ? `      /* portrait: keep text clear of TikTok / Reels / Shorts UI */
       #ec-brand { font-size: 52px; }
       #ec-bar { width: 560px; }
       #ec-credit { bottom: 1180px; left: 200px; right: 200px; line-height: 1.35; }
-      #thanks-in { font-size: 50px; padding: 0 120px; }
+      #thanks-in { font-size: 50px; width: auto; left: 200px; right: 200px; }
 ` : ""}      #ec-caret { width: 3px; height: 40px; background: #111; }
     </style>
   </head>
