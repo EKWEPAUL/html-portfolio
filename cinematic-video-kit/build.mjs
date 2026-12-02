@@ -129,7 +129,7 @@ ${E.endCard === false ? "" : `<div id="endcard" class="clip" data-start="${endSt
   <div id="ec-in">
     <div id="ec-brand">${esc(brand)}</div>
     <div id="ec-bar"><div class="ec-fringe c"></div><div class="ec-fringe m"></div><div id="ec-field"><span id="ec-icon">&#9906;</span><span id="ec-text">${esc(handle)}</span><span id="ec-caret"></span></div></div>
-  </div>
+  </div>${E.musicCredit ? `<div id="ec-credit">${esc(E.musicCredit)}</div>` : ""}
 </div>`}`;
 
 const watermark = (E.watermark ?? style !== "short-cinema") ? `<div id="wm" class="clip" data-layout-ignore data-start="0" data-duration="${r3(q(bodyEnd))}" data-track-index="4">${esc(E.watermarkText || brand)}</div>` : "";
@@ -266,6 +266,7 @@ const html = `<!doctype html>
       #ec-field { position: absolute; inset: 0; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 22px; padding: 0 28px; }
       #ec-icon { font: 700 38px var(--font-ui); color: #111; transform: rotate(-45deg); }
       #ec-text { font: 600 32px var(--font-ui); color: #111; }
+      #ec-credit { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font: 500 28px var(--font-ui); letter-spacing: 0.04em; color: rgba(255,255,255,0.72); }
       #ec-caret { width: 3px; height: 40px; background: #111; }
     </style>
   </head>
