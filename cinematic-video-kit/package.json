@@ -1,0 +1,12 @@
+{
+  "name": "cinematic-video-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs edit.json index.html",
+    "dev": "npx --yes hyperframes@0.10.9 preview",
+    "check": "npx --yes hyperframes@0.10.9 check",
+    "render": "npx --yes hyperframes@0.10.9 render",
+    "publish": "npx --yes hyperframes@0.10.9 publish"
+  }
+}

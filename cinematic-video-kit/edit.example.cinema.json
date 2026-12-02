@@ -1,0 +1,19 @@
+{
+  "style": "short-cinema",
+  "bpm": 71,
+  "beatOffset": 0,
+  "music": "assets/music.mp3",
+  "brand": "YOUR BRAND",
+  "handle": "@yourhandle",
+  "creditName": "yourname",
+  "titleCard": { "kicker": "MOMENTS", "line1": "SHORT", "line2": "CINEMA" },
+  "accent": "#EDBE2C",
+  "clips": [
+    { "src": "assets/clip01.mp4", "beats": 6 },
+    { "src": "assets/clip02.mp4" },
+    { "src": "assets/clip03.mp4" },
+    { "src": "assets/clip04.mp4" },
+    { "src": "assets/clip05.mp4" },
+    { "src": "assets/clip06.mp4", "beats": 6, "push": 1.04 }
+  ]
+}

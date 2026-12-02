@@ -1,0 +1,11 @@
+# your footage, music and renders stay local
+assets/*.mp4
+assets/*.mov
+assets/*.mp3
+assets/*.wav
+assets/*.m4a
+renders/
+*.mp4
+.hyperframes/
+node_modules/
+edit.json
