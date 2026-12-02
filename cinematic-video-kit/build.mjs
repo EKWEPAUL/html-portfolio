@@ -215,7 +215,7 @@ if (E.endCard !== false) {
 
 const cinema = style === "short-cinema";
 const html = `<!doctype html>
-<html lang="en" data-resolution="landscape">
+<html lang="en" data-resolution="${W < H ? "portrait" : "landscape"}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=${W}, height=${H}" />
@@ -267,7 +267,13 @@ const html = `<!doctype html>
       #ec-icon { font: 700 38px var(--font-ui); color: #111; transform: rotate(-45deg); }
       #ec-text { font: 600 32px var(--font-ui); color: #111; }
       #ec-credit { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font: 500 28px var(--font-ui); letter-spacing: 0.04em; color: rgba(255,255,255,0.72); }
-      #ec-caret { width: 3px; height: 40px; background: #111; }
+${W < H ? `      /* portrait: keep text clear of TikTok / Reels / Shorts UI */
+      #wm { bottom: 360px; }
+      #ec-brand { font-size: 52px; }
+      #ec-bar { width: 560px; }
+      #ec-credit { bottom: 1180px; left: 200px; right: 200px; line-height: 1.35; }
+      #thanks-in { font-size: 50px; padding: 0 120px; }
+` : ""}      #ec-caret { width: 3px; height: 40px; background: #111; }
     </style>
   </head>
   <body>

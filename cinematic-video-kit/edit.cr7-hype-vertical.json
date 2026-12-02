@@ -1,0 +1,97 @@
+{
+  "style": "hype-montage",
+  "bpm": 154.04,
+  "beatOffset": 0,
+  "music": "assets/volatile-reaction.mp3",
+  "musicStart": 29.065,
+  "musicVolume": 0.95,
+  "brand": "Sweetpaulo341",
+  "handle": "@sweetpaulo341",
+  "watermarkText": "SWEETPAULO341",
+  "outroText": "THANK YOU, CR7",
+  "musicCredit": "Music: \"Volatile Reaction\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "monoOpen": true,
+  "clips": [
+    {
+      "src": "assets/photos/silhouette.mp4",
+      "beats": 4
+    },
+    {
+      "src": "assets/photos/young-dream.mp4",
+      "beats": 4,
+      "transition": "invert"
+    },
+    {
+      "src": "assets/photos/four-clubs.mp4",
+      "beats": 2,
+      "transition": "leak"
+    },
+    {
+      "src": "assets/photos/lineup.mp4",
+      "beats": 2,
+      "transition": "whip"
+    },
+    {
+      "src": "assets/photos/run-seven.mp4",
+      "beats": 2,
+      "transition": "zoom"
+    },
+    {
+      "src": "assets/photos/cr-kick.mp4",
+      "beats": 2,
+      "transition": "whip"
+    },
+    {
+      "src": "assets/photos/orange-profile.mp4",
+      "beats": 2,
+      "transition": "invert"
+    },
+    {
+      "src": "assets/photos/looking-up.mp4",
+      "beats": 2,
+      "transition": "zoom"
+    },
+    {
+      "src": "assets/photos/story-collage.mp4",
+      "beats": 2,
+      "transition": "leak"
+    },
+    {
+      "src": "assets/photos/rams.mp4",
+      "beats": 2,
+      "transition": "whip"
+    },
+    {
+      "src": "assets/photos/career-stats.mp4",
+      "beats": 4,
+      "transition": "zoom"
+    },
+    {
+      "src": "assets/photos/bullet.mp4",
+      "beats": 2,
+      "transition": "invert"
+    },
+    {
+      "src": "assets/photos/cr7-sketch.mp4",
+      "beats": 2,
+      "transition": "stutter"
+    },
+    {
+      "src": "assets/photos/tattoo-ideas.mp4",
+      "beats": 2,
+      "transition": "whip"
+    },
+    {
+      "src": "assets/photos/thank-you.mp4",
+      "beats": 2,
+      "transition": "leak"
+    },
+    {
+      "src": "assets/photos/goat-ride.mp4",
+      "beats": 4,
+      "transition": "zoom"
+    }
+  ],
+  "width": 1080,
+  "height": 1920
+}
